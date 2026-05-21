@@ -1,0 +1,124 @@
+<svg width="100%" viewBox="0 0 680 820" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Covert Command System — Wiring Diagram</title>
+<desc>Complete pin connection diagram showing ESP32 wiring for transmitter (MPU6050 + LoRa) and receiver (LoRa + LCD)</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+
+<!-- ═══ TRANSMITTER SECTION ═══ -->
+<!-- Section header -->
+<rect x="20" y="20" width="640" height="360" rx="14" fill="none" stroke="#1D9E75" stroke-width="0.5" stroke-dasharray="6 3"/>
+<text font-family="sans-serif" font-size="13" font-weight="500" fill="#0F6E56" x="40" y="42">TRANSMITTER UNIT — ESP32 + MPU6050 + LoRa SX1278</text>
+
+<!-- ESP32 chip (center) -->
+<rect x="270" y="60" width="140" height="280" rx="8" fill="#1D9E75" fill-opacity="0.12" stroke="#1D9E75" stroke-width="1"/>
+<text font-family="sans-serif" font-size="13" font-weight="500" fill="#0F6E56" x="340" y="88" text-anchor="middle">ESP32</text>
+<text font-family="sans-serif" font-size="11" fill="#0F6E56" x="340" y="104" text-anchor="middle">Dev Module</text>
+<!-- ESP32 pins left side -->
+<text font-family="sans-serif" font-size="10" fill="#085041" x="278" y="130" text-anchor="start">GPIO 21 (SDA)</text>
+<text font-family="sans-serif" font-size="10" fill="#085041" x="278" y="152" text-anchor="start">GPIO 22 (SCL)</text>
+<text font-family="sans-serif" font-size="10" fill="#085041" x="278" y="178" text-anchor="start">GPIO 5  (SS)</text>
+<text font-family="sans-serif" font-size="10" fill="#085041" x="278" y="200" text-anchor="start">GPIO 14 (RST)</text>
+<text font-family="sans-serif" font-size="10" fill="#085041" x="278" y="222" text-anchor="start">GPIO 26 (DIO0)</text>
+<text font-family="sans-serif" font-size="10" fill="#085041" x="278" y="248" text-anchor="start">GPIO 18 (SCK)</text>
+<text font-family="sans-serif" font-size="10" fill="#085041" x="278" y="268" text-anchor="start">GPIO 23 (MOSI)</text>
+<text font-family="sans-serif" font-size="10" fill="#085041" x="278" y="288" text-anchor="start">GPIO 19 (MISO)</text>
+<text font-family="sans-serif" font-size="10" fill="#085041" x="278" y="312" text-anchor="start">3.3V / GND</text>
+
+<!-- ─── MPU6050 (left side) ─── -->
+<rect x="40" y="100" width="160" height="140" rx="8" fill="#3B8BD4" fill-opacity="0.12" stroke="#3B8BD4" stroke-width="1"/>
+<text font-family="sans-serif" font-size="13" font-weight="500" fill="#0C447C" x="120" y="122" text-anchor="middle">MPU6050</text>
+<text font-family="sans-serif" font-size="11" fill="#0C447C" x="120" y="138" text-anchor="middle">Gesture Sensor (I2C)</text>
+<text font-family="sans-serif" font-size="10" fill="#185FA5" x="55" y="162">VCC  →  3.3V</text>
+<text font-family="sans-serif" font-size="10" fill="#185FA5" x="55" y="180">GND  →  GND</text>
+<text font-family="sans-serif" font-size="10" fill="#185FA5" x="55" y="198">SDA  →  GPIO 21</text>
+<text font-family="sans-serif" font-size="10" fill="#185FA5" x="55" y="216">SCL  →  GPIO 22</text>
+
+<!-- Connection lines: MPU6050 to ESP32 -->
+<line x1="200" y1="158" x2="270" y2="126" stroke="#3B8BD4" stroke-width="1" stroke-dasharray="4 2" marker-end="url(#arrow)"/>
+<line x1="200" y1="194" x2="270" y2="148" stroke="#3B8BD4" stroke-width="1" stroke-dasharray="4 2" marker-end="url(#arrow)"/>
+
+<!-- ─── LoRa SX1278 (right side, TX) ─── -->
+<rect x="480" y="70" width="168" height="230" rx="8" fill="#BA7517" fill-opacity="0.12" stroke="#BA7517" stroke-width="1"/>
+<text font-family="sans-serif" font-size="13" font-weight="500" fill="#633806" x="564" y="92" text-anchor="middle">LoRa SX1278</text>
+<text font-family="sans-serif" font-size="11" fill="#633806" x="564" y="108" text-anchor="middle">433MHz Transmitter</text>
+<text font-family="sans-serif" font-size="10" fill="#854F0B" x="494" y="132">VCC   →  3.3V</text>
+<text font-family="sans-serif" font-size="10" fill="#854F0B" x="494" y="150">GND   →  GND</text>
+<text font-family="sans-serif" font-size="10" fill="#854F0B" x="494" y="170">NSS   →  GPIO 5</text>
+<text font-family="sans-serif" font-size="10" fill="#854F0B" x="494" y="190">RST   →  GPIO 14</text>
+<text font-family="sans-serif" font-size="10" fill="#854F0B" x="494" y="210">DIO0  →  GPIO 26</text>
+<text font-family="sans-serif" font-size="10" fill="#854F0B" x="494" y="230">SCK   →  GPIO 18</text>
+<text font-family="sans-serif" font-size="10" fill="#854F0B" x="494" y="250">MOSI  →  GPIO 23</text>
+<text font-family="sans-serif" font-size="10" fill="#854F0B" x="494" y="270">MISO  →  GPIO 19</text>
+
+<!-- Connection lines: ESP32 to LoRa TX -->
+<line x1="410" y1="174" x2="480" y2="168" stroke="#BA7517" stroke-width="1" stroke-dasharray="4 2" marker-end="url(#arrow)"/>
+<line x1="410" y1="196" x2="480" y2="188" stroke="#BA7517" stroke-width="1" stroke-dasharray="4 2" marker-end="url(#arrow)"/>
+<line x1="410" y1="218" x2="480" y2="208" stroke="#BA7517" stroke-width="1" stroke-dasharray="4 2" marker-end="url(#arrow)"/>
+
+<!-- LoRa Radio wave symbol (transmitting) -->
+<text font-family="sans-serif" font-size="18" fill="#BA7517" x="534" y="310" text-anchor="middle">📡</text>
+<text font-family="sans-serif" font-size="10" fill="#854F0B" x="564" y="330" text-anchor="middle">433MHz LoRa Signal</text>
+<text font-family="sans-serif" font-size="10" fill="#854F0B" x="564" y="346" text-anchor="middle">Long-Range Wireless</text>
+
+<!-- ═══ WIRELESS SIGNAL ARROW ═══ -->
+<text font-family="sans-serif" font-size="22" fill="#1D9E75" x="340" y="420" text-anchor="middle">↓  ↓  ↓</text>
+<text font-family="sans-serif" font-size="12" font-weight="500" fill="#0F6E56" x="340" y="442" text-anchor="middle">LoRa 433MHz Wireless Channel</text>
+<text font-family="sans-serif" font-size="11" fill="#0F6E56" x="340" y="460" text-anchor="middle">Packet format: &lt;CMD,&lt;code&gt;,&lt;seq&gt;&gt;</text>
+
+<!-- ═══ RECEIVER SECTION ═══ -->
+<rect x="20" y="475" width="640" height="320" rx="14" fill="none" stroke="#D85A30" stroke-width="0.5" stroke-dasharray="6 3"/>
+<text font-family="sans-serif" font-size="13" font-weight="500" fill="#993C1D" x="40" y="497">RECEIVER UNIT — ESP32 + LoRa SX1278 + LCD 16x2</text>
+
+<!-- ESP32 chip (center) -->
+<rect x="270" y="512" width="140" height="265" rx="8" fill="#D85A30" fill-opacity="0.10" stroke="#D85A30" stroke-width="1"/>
+<text font-family="sans-serif" font-size="13" font-weight="500" fill="#993C1D" x="340" y="535" text-anchor="middle">ESP32</text>
+<text font-family="sans-serif" font-size="11" fill="#993C1D" x="340" y="551" text-anchor="middle">Dev Module</text>
+<!-- ESP32 RX pins -->
+<text font-family="sans-serif" font-size="10" fill="#712B13" x="278" y="578" text-anchor="start">GPIO 5  (SS)</text>
+<text font-family="sans-serif" font-size="10" fill="#712B13" x="278" y="600" text-anchor="start">GPIO 14 (RST)</text>
+<text font-family="sans-serif" font-size="10" fill="#712B13" x="278" y="622" text-anchor="start">GPIO 26 (DIO0)</text>
+<text font-family="sans-serif" font-size="10" fill="#712B13" x="278" y="648" text-anchor="start">GPIO 18 (SCK)</text>
+<text font-family="sans-serif" font-size="10" fill="#712B13" x="278" y="668" text-anchor="start">GPIO 23 (MOSI)</text>
+<text font-family="sans-serif" font-size="10" fill="#712B13" x="278" y="688" text-anchor="start">GPIO 19 (MISO)</text>
+<text font-family="sans-serif" font-size="10" fill="#712B13" x="278" y="714" text-anchor="start">GPIO 21 (SDA)</text>
+<text font-family="sans-serif" font-size="10" fill="#712B13" x="278" y="734" text-anchor="start">GPIO 22 (SCL)</text>
+<text font-family="sans-serif" font-size="10" fill="#712B13" x="278" y="758" text-anchor="start">3.3V / 5V / GND</text>
+
+<!-- ─── LoRa SX1278 (left side, RX) ─── -->
+<rect x="40" y="520" width="168" height="200" rx="8" fill="#BA7517" fill-opacity="0.12" stroke="#BA7517" stroke-width="1"/>
+<text font-family="sans-serif" font-size="13" font-weight="500" fill="#633806" x="124" y="542" text-anchor="middle">LoRa SX1278</text>
+<text font-family="sans-serif" font-size="11" fill="#633806" x="124" y="558" text-anchor="middle">433MHz Receiver</text>
+<text font-family="sans-serif" font-size="10" fill="#854F0B" x="55" y="582">VCC   →  3.3V</text>
+<text font-family="sans-serif" font-size="10" fill="#854F0B" x="55" y="600">GND   →  GND</text>
+<text font-family="sans-serif" font-size="10" fill="#854F0B" x="55" y="618">NSS   →  GPIO 5</text>
+<text font-family="sans-serif" font-size="10" fill="#854F0B" x="55" y="636">RST   →  GPIO 14</text>
+<text font-family="sans-serif" font-size="10" fill="#854F0B" x="55" y="654">DIO0  →  GPIO 26</text>
+<text font-family="sans-serif" font-size="10" fill="#854F0B" x="55" y="672">SCK   →  GPIO 18</text>
+<text font-family="sans-serif" font-size="10" fill="#854F0B" x="55" y="690">MOSI  →  GPIO 23</text>
+<text font-family="sans-serif" font-size="10" fill="#854F0B" x="55" y="708">MISO  →  GPIO 19</text>
+
+<!-- Connection lines: LoRa RX to ESP32 RX -->
+<line x1="208" y1="616" x2="270" y2="574" stroke="#BA7517" stroke-width="1" stroke-dasharray="4 2" marker-end="url(#arrow)"/>
+<line x1="208" y1="652" x2="270" y2="618" stroke="#BA7517" stroke-width="1" stroke-dasharray="4 2" marker-end="url(#arrow)"/>
+
+<!-- ─── LCD 16x2 I2C (right side) ─── -->
+<rect x="480" y="520" width="168" height="160" rx="8" fill="#534AB7" fill-opacity="0.10" stroke="#534AB7" stroke-width="1"/>
+<text font-family="sans-serif" font-size="13" font-weight="500" fill="#3C3489" x="564" y="542" text-anchor="middle">LCD 16×2 I2C</text>
+<text font-family="sans-serif" font-size="11" fill="#3C3489" x="564" y="558" text-anchor="middle">Address: 0x27</text>
+<text font-family="sans-serif" font-size="10" fill="#534AB7" x="494" y="582">VCC  →  5V</text>
+<text font-family="sans-serif" font-size="10" fill="#534AB7" x="494" y="600">GND  →  GND</text>
+<text font-family="sans-serif" font-size="10" fill="#534AB7" x="494" y="618">SDA  →  GPIO 21</text>
+<text font-family="sans-serif" font-size="10" fill="#534AB7" x="494" y="636">SCL  →  GPIO 22</text>
+<text font-family="sans-serif" font-size="10" fill="#3C3489" x="494" y="658">Displays: Command</text>
+<text font-family="sans-serif" font-size="10" fill="#3C3489" x="494" y="672">+ RSSI in real-time</text>
+
+<!-- Connection lines: ESP32 RX to LCD -->
+<line x1="410" y1="710" x2="480" y2="614" stroke="#534AB7" stroke-width="1" stroke-dasharray="4 2" marker-end="url(#arrow)"/>
+<line x1="410" y1="730" x2="480" y2="632" stroke="#534AB7" stroke-width="1" stroke-dasharray="4 2" marker-end="url(#arrow)"/>
+
+<!-- Footer note -->
+<text font-family="sans-serif" font-size="11" fill="#5F5E5A" x="340" y="800" text-anchor="middle">All LoRa modules operate at 3.3V logic. LCD requires 5V. Use level shifter if needed.</text>
+</svg>
